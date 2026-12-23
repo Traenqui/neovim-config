@@ -1,5 +1,5 @@
 -- NixOS-Optionen und Pakete kommen aus der eigenen Flake
-local flake = ('(builtins.getFlake "%s")'):format(vim.fn.expand("~/nixconf"))
+local flake = ('(builtins.getFlake "%s")'):format(vim.fn.expand("~/repos/config/nix"))
 
 return {
     cmd = { "nixd" },
