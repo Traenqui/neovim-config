@@ -21,7 +21,6 @@
         (pkgs)
         nixd
         alejandra
-        lua-language-server
         ;
     };
 

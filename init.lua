@@ -45,6 +45,9 @@ map({ "n", "v" }, "<leader>y", '"+y', { desc = "In System-Zwischenablage kopiere
 map("n", "<leader>sv", "<C-w>v", { desc = "Vertikal teilen" })
 map("n", "<leader>sh", "<C-w>s", { desc = "Horizontal teilen" })
 
+-- Projekteigene .nvim.lua laden, Neovim fragt pro Datei zuerst nach Vertrauen (:trust)
+vim.o.exrc = true
+
 local group = vim.api.nvim_create_augroup("user", { clear = true })
 
 vim.api.nvim_create_autocmd("TextYankPost", {
@@ -64,9 +67,9 @@ vim.api.nvim_create_autocmd("FileType", {
     end,
 })
 
--- LSP: Server-Einstellungen liegen in lsp/<name>.lua
+-- LSP: Server-Einstellungen liegen in lsp/<name>.lua, projekteigene Server in .nvim.lua
 vim.diagnostic.config({ virtual_text = true, severity_sort = true })
-vim.lsp.enable({ "nixd", "lua_ls" })
+vim.lsp.enable({ "nixd" })
 
 -- Neovim bringt schon mit: K (Hilfe), grn (Rename), gra (Code Action), grr (Referenzen)
 vim.api.nvim_create_autocmd("LspAttach", {
