@@ -72,7 +72,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
     callback = function(ev)
         map("n", "gd", vim.lsp.buf.definition, { buffer = ev.buf, desc = "Zur Definition" })
         map("n", "<leader>rn", vim.lsp.buf.rename, { buffer = ev.buf, desc = "Umbenennen" })
-        map("n", "<leader>cf", vim.lsp.buf.format, { buffer = ev.buf, desc = "Formatieren" })
         map("n", "<leader>e", vim.diagnostic.open_float, { buffer = ev.buf, desc = "Fehler anzeigen" })
     end,
 })
