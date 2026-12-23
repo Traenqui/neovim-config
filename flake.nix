@@ -21,6 +21,15 @@
         (pkgs)
         nixd
         alejandra
+        # Suche (plugin/fzf.lua)
+        fzf
+        ripgrep
+        fd
+        # Parser bauen (plugin/treesitter.lua)
+        tree-sitter
+        gcc
+        gnutar
+        curl
         ;
     };
 

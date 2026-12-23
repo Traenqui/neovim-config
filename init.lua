@@ -26,11 +26,6 @@ vim.o.splitbelow = true
 vim.o.undofile = true
 vim.o.swapfile = false
 
--- Vervollständigung beim Tippen: zuerst LSP, dann Wörter aus offenen Dateien
-vim.o.autocomplete = true
-vim.o.complete = "o,.,w,b"
-vim.o.completeopt = "menuone,noselect,popup,fuzzy"
-
 -- Tasten
 local map = vim.keymap.set
 map("i", "jk", "<Esc>", { desc = "Insert-Modus verlassen" })
@@ -75,7 +70,6 @@ vim.lsp.enable({ "nixd" })
 vim.api.nvim_create_autocmd("LspAttach", {
     group = group,
     callback = function(ev)
-        vim.lsp.completion.enable(true, ev.data.client_id, ev.buf, { autotrigger = true })
         map("n", "gd", vim.lsp.buf.definition, { buffer = ev.buf, desc = "Zur Definition" })
         map("n", "<leader>rn", vim.lsp.buf.rename, { buffer = ev.buf, desc = "Umbenennen" })
         map("n", "<leader>cf", vim.lsp.buf.format, { buffer = ev.buf, desc = "Formatieren" })

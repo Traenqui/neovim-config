@@ -9,7 +9,7 @@
   # `devenv test`: alles formatiert, Config startet ohne Fehler
   enterTest = ''
     alejandra --check flake.nix devenv.nix
-    stylua --check init.lua .nvim.lua lsp
+    stylua --check init.lua .nvim.lua lsp plugin
     out=$(nix run "path:$DEVENV_ROOT" -- --headless +qa 2>&1 >/dev/null | grep -E '^(Error|E[0-9]+:)' || true)
     [ -z "$out" ] || { echo "$out"; exit 1; }
   '';
