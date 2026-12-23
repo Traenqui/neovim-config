@@ -24,7 +24,7 @@ conform.setup({
     end,
 })
 
-vim.keymap.set({ "n", "v" }, "<leader>cf", function()
+vim.keymap.set({ "n", "x" }, "<leader>cf", function()
     conform.format({ async = true })
 end, { desc = "Formatieren" })
 

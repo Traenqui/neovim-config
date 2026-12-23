@@ -7,6 +7,7 @@ which_key.add({
     { "<leader>c", group = "Code" },
     { "<leader>f", group = "Suchen" },
     { "<leader>g", group = "Git" },
-    { "<leader>s", group = "Fenster teilen" },
+    { "<leader>s", group = "Fenster" },
+    { "<leader>t", group = "Tabs" },
     { "<leader>x", group = "Listen" },
 })
